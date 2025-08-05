@@ -1,0 +1,58 @@
+<div id="final">
+  <h2>🔒 Você encontrou o armário secreto!</h2>
+  <p>O armário está trancado com uma senha de 3 dígitos.<br>
+     Dica: a senha está escondida nas pistas que você analisou.</p>
+  <input id="senha" type="text" placeholder="Digite a senha">
+  <button onclick="verificarSenha()">Abrir Armário</button>
+  <p id="resultadoSenha"></p>
+</div>
+
+<div id="revelacao" style="display:none; margin-top:20px; background-color:rgba(10,30,60,0.9); padding:20px; border-radius:10px; text-align:center;">
+  <h2>🩸 Você desvendou Igor!</h2>
+  <p>
+    Igor entrou pelo duto de manutenção atrás do armário.<br>
+    Molhou os sapatos na pia para criar pegadas falsas.<br>
+    Colocou uma xícara no piano e reproduziu o som por uma caixa de som escondida.<br>
+    A carta de suicídio era impressa com caligrafia falsa.<br>
+    Eduardo foi envenenado no licor.<br><br>
+    🕵️ Parabéns, Inspetora Andreza! Mas Igor ainda está à solta...
+  </p>
+</div>
+
+<script>
+  let pistasVistas = { carta: false, pegadas: false, piano: false };
+
+  function verPista(pista) {
+    let msg = document.getElementById("mensagem");
+    pistasVistas[pista] = true;
+
+    if (pista === "carta") {
+      msg.innerHTML = "A carta parece de Eduardo, mas <b>não tem pressão de caneta</b>. Anote o número 3.";
+    }
+    if (pista === "pegadas") {
+      msg.innerHTML = "As pegadas molhadas <b>somem diante de um tapete velho</b>. Anote o número 7.";
+    }
+    if (pista === "piano") {
+      msg.innerHTML = "O piano toca sozinho com <b>uma xícara pressionando uma tecla</b>. Anote o número 1.";
+      document.getElementById("piano").play();
+    }
+
+    if (pistasVistas.carta && pistasVistas.pegadas && pistasVistas.piano) {
+      setTimeout(() => {
+        document.getElementById("final").style.display = "block";
+        msg.innerHTML = "Você encontrou o armário secreto. Precisa da senha!";
+      }, 1500);
+    }
+  }
+
+  function verificarSenha() {
+    const senha = document.getElementById("senha").value;
+    if (senha === "371") {
+      document.getElementById("resultadoSenha").innerHTML = "✅ Armário aberto!";
+      document.getElementById("final").style.display = "none";
+      document.getElementById("revelacao").style.display = "block";
+    } else {
+      document.getElementById("resultadoSenha").innerHTML = "❌ Senha errada!";
+    }
+  }
+</script>
